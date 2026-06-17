@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Task</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0fdfa;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+        }
+
+        .title {
+            text-align: center;
+            color: #0f172a;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .task-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .task-input,
+        .task-select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #dbe3f0;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: .3s;
+            color: #334155;
+        }
+
+        .task-input:focus,
+        .task-select:focus {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 4px rgba(15, 118, 110, .12);
+        }
+
+        .submit-btn {
+            border: none;
+            cursor: pointer;
+            padding: 14px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0891b2, #0f766e);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 118, 110, .25);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            text-decoration: none;
+            color: #0f766e;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 class="title">Add Task</h1>
+
+        <form action="add" method="post" class="task-form">
+
+            <input type="search" placeholder="Enter task..." name="name" class="task-input">
+
+            <select name="action" class="task-select">
+                <option value="Pending">Pending</option>
+                <option value="Done">Done</option>
+            </select>
+
+            <button class="submit-btn">
+                Add Task
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">
+            ← Back to Todo List
+        </a>
+
+    </div>
+
+</body>
+
+</html>

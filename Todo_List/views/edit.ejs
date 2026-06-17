@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Task</title>
+
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f0fdfa;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    background:#ffffff;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.title{
+    text-align:center;
+    color:#0f172a;
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:25px;
+}
+
+.update-form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.form-input{
+    width:100%;
+    padding:14px 16px;
+    border:1px solid #dbe3f0;
+    border-radius:10px;
+    font-size:14px;
+    color:#334155;
+    outline:none;
+    transition:.3s;
+}
+
+.form-input:focus{
+    border-color:#0f766e;
+    box-shadow:0 0 0 4px rgba(15,118,110,.12);
+}
+
+.update-btn{
+    border:none;
+    cursor:pointer;
+    padding:14px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#0891b2,#0f766e);
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.update-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(15,118,110,.25);
+}
+
+.back-link{
+    display:block;
+    text-align:center;
+    margin-top:18px;
+    text-decoration:none;
+    color:#0f766e;
+    font-size:14px;
+    font-weight:600;
+}
+
+.back-link:hover{
+    text-decoration:underline;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1 class="title">Update Task</h1>
+
+        <form action="/edit/<%= data.id %>" method="post" class="update-form">
+
+            <input
+                type="text"
+                placeholder="Enter Your Task"
+                name="name"
+                value="<%= data.name %>"
+                class="form-input"
+            >
+
+            <input
+                type="text"
+                placeholder="Enter Your Action"
+                name="action"
+                value="<%= data.action %>"
+                class="form-input"
+            >
+
+            <button class="update-btn">
+                Update Task
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">
+            ← Back to Todo List
+        </a>
+
+    </div>
+
+</body>
+</html>

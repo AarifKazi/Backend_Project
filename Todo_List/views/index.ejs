@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background: #f0fdfa;
+        padding: 40px 80px;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    h1 {
+        font-size: 34px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    /* Add Task Button */
+    .add-btn {
+        background: linear-gradient(135deg, #0891b2, #0f766e);
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: .3px;
+        transition: .3s ease;
+        box-shadow: 0 8px 20px rgba(15, 118, 110, .25);
+    }
+
+    .add-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(15, 118, 110, .35);
+    }
+
+    /* Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+    }
+
+    th {
+        background: #0f766e;
+        color: white;
+        padding: 18px;
+        text-align: left;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    td {
+        padding: 18px;
+        color: #334155;
+        font-size: 14px;
+        font-weight: 500;
+        border-bottom: 1px solid #edf2f7;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    tr:hover {
+        background: #f0fdfa;
+    }
+
+    /* Action Status */
+    td:nth-child(3) {
+        color: #0f766e;
+        font-weight: 600;
+    }
+
+    /* Edit Button */
+    .edit-btn {
+        display: inline-block;
+        background: #ccfbf1;
+        color: #0f766e;
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .edit-btn:hover {
+        background: #99f6e4;
+    }
+
+    /* Delete Button */
+    .delete-btn {
+        display: inline-block;
+        background: #fef2f2;
+        color: #dc2626;
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .delete-btn:hover {
+        background: #fee2e2;
+    }
+</style>
+
+<body>
+    <div class="header">
+        <h1>Todo List</h1>
+        <a href="add" class="add-btn">Add Task</a>
+    </div>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Task</th>
+            <th>Action</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+
+        <% tododata.forEach((product)=>{ %>
+            <tr>
+                <td>
+                    <%= product.id %>
+                </td>
+                <td>
+                    <%= product.name %>
+                </td>
+                <td>
+                    <%= product.action %>
+                </td>
+                <td><a href="/edit/<%= product.id %>" class="edit-btn">Edit</a></td>
+                <td><a href="/delete/:id" class="delete-btn">Delete</a></td>
+            </tr>
+            <%}) %>
+    </table>
+</body>
+
+</html>
