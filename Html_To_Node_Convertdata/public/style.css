@@ -1,0 +1,420 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins, sans-serif;
+}
+
+body {
+    background: #f8fafc;
+}
+
+/* HEADER */
+
+header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 8%;
+
+    background: white;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+}
+
+.logo {
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    color: #0f766e;
+
+}
+
+.logo i {
+
+    margin-right: 8px;
+
+}
+
+nav a {
+
+    text-decoration: none;
+
+    margin: 0 20px;
+
+    color: #222;
+
+    font-weight: 500;
+
+    transition: .3s;
+
+}
+
+nav a:hover {
+
+    color: #0f766e;
+
+}
+
+.icons i {
+
+    font-size: 20px;
+
+    margin-left: 20px;
+
+    cursor: pointer;
+
+}
+
+/* HERO */
+
+.hero {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 80px 8%;
+
+}
+
+.left {
+
+    width: 50%;
+
+}
+
+.left h1 {
+
+    font-size: 60px;
+
+    line-height: 70px;
+
+    color: #111;
+
+}
+
+.left p {
+
+    margin: 25px 0;
+
+    font-size: 18px;
+
+    color: #555;
+
+}
+
+.left button {
+
+    padding: 16px 40px;
+
+    border: none;
+
+    background: #0f766e;
+
+    color: white;
+
+    border-radius: 40px;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    transition: .4s;
+
+}
+
+.left button:hover {
+
+    background: #115e59;
+
+    transform: translateY(-5px);
+
+}
+
+.right {
+
+    width: 45%;
+
+    text-align: center;
+
+}
+
+.right img {
+
+    width: 100%;
+
+    animation: float 3s infinite;
+
+}
+
+@keyframes float {
+
+    50% {
+
+        transform: translateY(-15px);
+
+    }
+
+}
+
+/* COLLECTION */
+
+.collection {
+
+    padding: 80px 8%;
+
+}
+
+.collection h2 {
+
+    text-align: center;
+
+    font-size: 40px;
+
+    margin-bottom: 50px;
+
+    color: #0f766e;
+
+}
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 30px;
+
+}
+
+.card {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    transition: .4s;
+
+    box-shadow: 0 15px 30px rgba(0, 0, 0, .08);
+
+}
+
+.card:hover {
+
+    transform: translateY(-12px);
+
+}
+
+.card img {
+
+    width: 220px;
+
+    height: 220px;
+
+    object-fit: cover;
+    border-radius: 5px;
+
+}
+
+.card h3 {
+
+    margin: 20px 0 10px;
+
+}
+
+.card p {
+
+    font-size: 22px;
+
+    font-weight: 600;
+
+    color: #0f766e;
+
+    margin-bottom: 20px;
+
+}
+
+.card button {
+
+    padding: 12px 30px;
+
+    border: none;
+
+    background: #0f766e;
+
+    color: white;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+}
+
+/* FEATURES */
+
+.features {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 30px;
+
+    padding: 70px 8%;
+
+    background: white;
+
+}
+
+.box {
+
+    text-align: center;
+
+    padding: 30px;
+
+}
+
+.box i {
+
+    font-size: 45px;
+
+    color: #0f766e;
+
+    margin-bottom: 20px;
+
+}
+
+.box h3 {
+
+    margin-bottom: 15px;
+
+}
+
+/* FOOTER */
+
+footer {
+
+    background: #042f2e;
+
+    padding: 60px 8%;
+
+    text-align: center;
+
+    color: white;
+
+}
+
+footer h2 {
+
+    font-size: 35px;
+
+    margin-bottom: 20px;
+
+}
+
+.social {
+
+    margin: 25px 0;
+
+}
+
+.social i {
+
+    font-size: 22px;
+
+    margin: 0 15px;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+.social i:hover {
+
+    color: #14b8a6;
+
+}
+
+.copy {
+
+    margin-top: 20px;
+
+    opacity: .8;
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+
+    header {
+
+        flex-direction: column;
+
+        gap: 20px;
+
+    }
+
+    .hero {
+
+        flex-direction: column-reverse;
+
+        text-align: center;
+
+    }
+
+    .left,
+    .right {
+
+        width: 100%;
+
+    }
+
+    .left h1 {
+
+        font-size: 42px;
+
+        line-height: 55px;
+
+    }
+
+    .right img {
+
+        width: 80%;
+
+        margin-bottom: 40px;
+
+    }
+
+    nav {
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+    }
+
+}
