@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Articles - MyBlog</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <%- include('partials/navbar') %>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Latest Articles</h1>
+      <p>Read and share amazing stories</p>
+    </div>
+
+    <!-- Check if there are any articles -->
+    <% if (articles.length === 0) { %>
+      <div class="empty-msg">
+        <p>No articles yet. <a href="/articles/new">Be the first to write one!</a></p>
+      </div>
+    <% } else { %>
+      <!-- Loop through all articles and display as cards -->
+      <div class="article-grid">
+        <% articles.forEach(function(article) { %>
+          <div class="article-card">
+            <h2 class="article-title"><%= article.title %></h2>
+            <!-- Show first 150 characters of content -->
+            <p class="article-excerpt"><%= article.content.substring(0, 150) %>...</p>
+            <div class="article-meta">
+              <span class="author">By: <%= article.author ? article.author.username : 'Unknown' %></span>
+              <span class="date"><%= new Date(article.createdAt).toDateString() %></span>
+            </div>
+            <a href="/articles/<%= article._id %>" class="btn btn-read">Read More</a>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+
+</body>
+</html>

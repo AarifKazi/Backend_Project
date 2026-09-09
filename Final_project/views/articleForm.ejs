@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- Show different title for create vs edit -->
+  <title><%= article ? 'Edit Article' : 'New Article' %> - MyBlog</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <%- include('partials/navbar') %>
+
+  <div class="container">
+    <div class="form-card">
+      <!-- article is null = Create mode, article exists = Edit mode -->
+      <h2><%= article ? 'Edit Article' : 'Create New Article' %></h2>
+
+      <!-- If editing, send to update route. If creating, send to create route -->
+      <form action="<%= article ? '/articles/update/' + article._id : '/articles' %>" method="POST">
+
+        <div class="form-group">
+          <label for="title">Article Title</label>
+          <!-- Pre-fill title if editing, empty if creating -->
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Enter a catchy title..."
+            value="<%= article ? article.title : '' %>"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="content">Content</label>
+          <!-- Pre-fill content if editing, empty if creating -->
+          <textarea
+            id="content"
+            name="content"
+            rows="12"
+            placeholder="Write your article content here..."
+            required
+          ><%= article ? article.content : '' %></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <%= article ? 'Update Article' : 'Publish Article' %>
+          </button>
+          <a href="/articles" class="btn btn-secondary">Cancel</a>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+﻿<!-- views/partials/navbar.ejs - Navigation Bar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <!-- Blog Logo / Brand -->
+    <a href="/articles" class="nav-brand">&#9997; MyBlog</a>
+
+    <!-- Navigation Links -->
+    <ul class="nav-links">
+      <li><a href="/articles">Home</a></li>
+
+      <% if (typeof user !== 'undefined' && user) { %>
+        <!-- Show these links only when user is logged in -->
+        <li><a href="/articles/my-articles">My Articles</a></li>
+        <li><a href="/articles/new">+ New Article</a></li>
+        <li class="nav-user">Hello, <%= user.username %></li>
+        <li><a href="/logout" class="btn-logout">Logout</a></li>
+      <% } else { %>
+        <!-- Show these links when user is NOT logged in -->
+        <li><a href="/login" class="btn-login">Login</a></li>
+        <li><a href="/register" class="btn-register">Register</a></li>
+      <% } %>
+    </ul>
+  </div>
+</nav>

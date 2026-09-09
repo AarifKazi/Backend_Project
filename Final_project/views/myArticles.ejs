@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Articles - MyBlog</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <%- include('partials/navbar') %>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>My Articles</h1>
+      <p>Manage your own articles</p>
+    </div>
+
+    <div class="text-right">
+      <a href="/articles/new" class="btn btn-primary">+ Write New Article</a>
+    </div>
+
+    <!-- Check if user has written any articles -->
+    <% if (articles.length === 0) { %>
+      <div class="empty-msg">
+        <p>You haven't written any articles yet. <a href="/articles/new">Write your first article!</a></p>
+      </div>
+    <% } else { %>
+      <!-- Loop and show all user's articles -->
+      <div class="article-grid">
+        <% articles.forEach(function(article) { %>
+          <div class="article-card">
+            <h2 class="article-title"><%= article.title %></h2>
+            <p class="article-excerpt"><%= article.content.substring(0, 120) %>...</p>
+            <div class="article-meta">
+              <span class="date"><%= new Date(article.createdAt).toDateString() %></span>
+            </div>
+            <!-- Action buttons for owner -->
+            <div class="article-actions">
+              <a href="/articles/<%= article._id %>" class="btn btn-read">Read</a>
+              <a href="/articles/edit/<%= article._id %>" class="btn btn-edit">Edit</a>
+              <a href="/articles/delete/<%= article._id %>" class="btn btn-delete"
+                 onclick="return confirm('Are you sure you want to delete this article?')">Delete</a>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+
+</body>
+</html>

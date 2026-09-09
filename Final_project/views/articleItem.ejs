@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= article.title %> - MyBlog</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <%- include('partials/navbar') %>
+
+  <div class="container">
+
+    <!-- Article Content -->
+    <div class="article-detail">
+      <h1 class="article-detail-title"><%= article.title %></h1>
+      <div class="article-detail-meta">
+        <span>By: <strong><%= article.author ? article.author.username : 'Unknown' %></strong></span>
+        <span>&nbsp;&bull;&nbsp;<%= new Date(article.createdAt).toDateString() %></span>
+      </div>
+
+      <!-- Show Edit/Delete buttons if user is the owner -->
+      <% if (user && article.author && user.userId === article.author._id.toString()) { %>
+        <div class="article-actions">
+          <a href="/articles/edit/<%= article._id %>" class="btn btn-edit">Edit</a>
+          <a href="/articles/delete/<%= article._id %>" class="btn btn-delete"
+             onclick="return confirm('Delete this article?')">Delete</a>
+        </div>
+      <% } %>
+
+      <!-- Article Body -->
+      <div class="article-body">
+        <%- article.content.replace(/\n/g, '<br>') %>
+      </div>
+    </div>
+
+    <!-- Comments Section -->
+    <div class="comments-section">
+      <h3>Comments (<%= comments.length %>)</h3>
+
+      <!-- Display all comments -->
+      <% if (comments.length === 0) { %>
+        <p class="no-comments">No comments yet. Be the first to comment!</p>
+      <% } else { %>
+        <% comments.forEach(function(comment) { %>
+          <div class="comment-card">
+            <div class="comment-meta">
+              <strong><%= comment.user ? comment.user.username : 'Anonymous' %></strong>
+              <span><%= new Date(comment.createdAt).toDateString() %></span>
+            </div>
+            <p class="comment-text"><%= comment.text %></p>
+          </div>
+        <% }); %>
+      <% } %>
+
+      <!-- Comment Form (only for logged-in users) -->
+      <% if (user) { %>
+        <div class="comment-form">
+          <h4>Add a Comment</h4>
+          <form action="/articles/<%= article._id %>/comments" method="POST">
+            <div class="form-group">
+              <textarea name="text" rows="4" placeholder="Write your comment here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Post Comment</button>
+          </form>
+        </div>
+      <% } else { %>
+        <p class="login-prompt"><a href="/login">Login</a> to add a comment.</p>
+      <% } %>
+    </div>
+
+    <div class="back-link">
+      <a href="/articles">&larr; Back to all articles</a>
+    </div>
+
+  </div>
+
+</body>
+</html>
